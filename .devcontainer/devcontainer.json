@@ -1,0 +1,17 @@
+// Copy into a new repo's .devcontainer/ folder.
+// zsh, Claude Code, Git Graph and the Claude config volume all come from the image's metadata.
+{
+  "name": "my-project",
+  "image": "rpark/dev-base",
+
+  // Project needs extra tools? Replace "image" with:
+  //   "build": { "dockerfile": "Dockerfile" }
+  // and add a Dockerfile next to this file starting with: FROM rpark/dev-base
+
+  // Per-project tokens. File is named after the repo folder, e.g. starmap.env.
+  // The container won't start if the file is missing, so create it (even empty) first.
+  "runArgs": [
+    "--env-file",
+    "${localEnv:HOME}/.config/devcontainer-env/${localWorkspaceFolderBasename}.env"
+  ]
+}
